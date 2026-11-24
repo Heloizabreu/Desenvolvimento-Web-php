@@ -14,5 +14,9 @@ class TecnicoController{
             echo "E-mail: {$tecnico['email']}<br><br>";
         }
     }
+    public function perfil(string $id): void{
+    echo "<h1>Consulta de Técnicos.</h1>";
+    echo "<p> Consultando o técnico <strong>ID: {$id}</strong></p>";
+}
 }
 ?>
