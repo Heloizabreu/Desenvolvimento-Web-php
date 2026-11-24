@@ -2,18 +2,17 @@
 declare(strict_types=1);
 
 class TecnicoController{
-    public function index(): void{
-        echo "<h1>Lista de Técnicos Cadastrados</h1>";
-        echo "<table border='1' cellpadding='8'>";
-        echo "<tr><th>ID</th><th>Nome</th><th>E-mail</th></tr>";
-        echo "<tr><td>1</td><td>Ana Souza</td><td>ana@email.com.br</td></tr>";
-        echo "<tr><td>2</td><td>Carlos Morato</td><td>morato@email.com.br</td></tr>";
-        echo "<tr><td>3</td><td>Luiz Platini</td><td>platini@email.com.br</td></tr>";
-        echo "</table>";
-    }
-
-    public function perfil(string $id = '0'): void{
-        echo "<h2>Perfil do Técnico #{$id}</h2>";
+    public function index():void{
+        $tecnicos = [
+            ['id' => 1, 'nome' => 'Jorge Carneiro', 'email' => 'jorge@email.com'],
+            ['id' => 2, 'nome' => 'Carlos Morato', 'email' => 'morato@email.com'],
+            ['id' => 3, 'nome' => 'Luiz Platini', 'email' => 'platini@email.com']
+        ];
+        foreach($tecnicos as $tecnico){
+            echo "ID: {$tecnico['id']}<br>";
+            echo "Nome: {$tecnico['nome']}<br>";
+            echo "E-mail: {$tecnico['email']}<br><br>";
+        }
     }
 }
 ?>
