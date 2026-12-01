@@ -13,7 +13,7 @@ class Database
     private const HOST = 'localhost';
     private const DB_NAME = 'logitech_db';
     private const USER = 'root';
-    private const PASS = ''; 
+    private const PASS = '';
 
     private function __construct() {}
 

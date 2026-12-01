@@ -48,3 +48,4 @@ class ChamadoController
         echo "<h2>Detalhes do chamado técnico #{$id}</h2>";
     }
 }
+
