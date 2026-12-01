@@ -1,43 +1,50 @@
-<?php
+<?php 
 declare(strict_types=1);
 
-//Capturar a rota da URL
-$rota = $_GET['url'] ?? parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);
-$urlLimpa = trim($rota, '/');
-$url = ($urlLimpa !== '') ? $urlLimpa : 'chamado/index';
+//Carrega o autoload PSR-4 gerado pelo composer
+$autoloadPath = __DIR__ . '/../vendor/autoload.php';
+if(!file_exists($autoloadPath)){
+    http_response_code(500);
+    exit('Erro: execute "composer dump-autoload" para gerar o autoload');
+}
 
-//Divide a URL em um array
-$segmentos = explode('/', $url);
+require_once $autoloadPath;
 
-//Definir controller
+if(isset($_GET['url'])){
+    $url = $_GET['url'];
+} else {
+    $uri = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH) ?? '/';
+    $url = trim($uri, '/');
+    if($url === ''){
+        $url = 'chamado/index';
+    }
+}
+$segmentos = explode('/', trim($url, '/'));
+//Encontra o nome do controller
 $controllerNome = ucfirst($segmentos[0]) . 'Controller';
 
-//Definir método
+//Encontra o método
 $metodo = $segmentos[1] ?? 'index';
 
-//Definir Parâmetro
-$paramentros = array_slice($segmentos, 2);
+//Encontra o Parâmetro
+$parametros = array_slice($segmentos, 2);
 
-//Caminho do Controller
-$caminhoArquivo = __DIR__ . "/../app/Controllers/{$controllerNome}.php";
+//Encontrar o arquivo
+$caminhoArquivo = "App\\Controllers\\{$controllerNome}";
 
-if(file_exists($caminhoArquivo)){
-    require_once $caminhoArquivo;
-    if(class_exists($controllerNome)){
-        $controller = new $controllerNome();
+//Valida os controller, método e parâmetro
+
+    if(class_exists($caminhoArquivo)){
+        $controller = new $caminhoArquivo();
         if(method_exists($controller, $metodo)){
-            //Chamando o método passando os parâmetros
-            call_user_func_array([$controller, $metodo], $paramentros);
-        }else{
+            call_user_func_array([$controller, $metodo], $parametros);
+        } else {
             http_response_code(404);
-            echo "<h1>Erro 404</h1><p>Ação {$metodo} não encontrada no controller.</p>";
+            echo "<h1>Erro 404</h1><p>Ação {$metodo} não encontrado no controller</p>";
         }
-    }else {
+    } else {
         http_response_code(500);
-        echo "<h1>Erro 500 </h1> <p>Classe {$controllerNome} mal configurada.</p>";
+        echo "<h1>Erro 500</h1><p>Classe {$controllerNome} mal configurado</p>"; 
     }
-}else{
-    http_response_code(404);
-    echo "<h1>Erro 404</h1><p> Página ou recurso {$segmentos[0]} não existe.</p>";
-}
+
 ?>

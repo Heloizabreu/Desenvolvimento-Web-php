@@ -1,14 +1,16 @@
 {
-    "name": "logitech/chamados-mvc",
-    "description": "Sistema de gerenciamento de chamados em PHP",
+    "name":"projeto/logitech",
+    "description": "Sistema de chamados com PSR-4 Autoloading",
     "type": "project",
-    "require": {
-        "php": ">=8.1"
-    },
     "autoload": {
         "psr-4": {
             "App\\": "app/",
             "Config\\": "config/"
         }
+    },
+    "require": {
+        "php": ">=8.4"
     }
 }
+ 
+
